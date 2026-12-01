@@ -8,7 +8,7 @@ The included `render.yaml` deploys the API and React app as one service, so cook
 
 1. Push this repository to GitHub and connect the repo to Render.
 2. In Render, create a **Blueprint** from `codewithsatyamsharma/supportIQ` on the `main` branch.
-3. Enter the requested `MONGO_URI`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, and `OPENROUTER_MODEL` in Render's private setup prompt. Use a paid OpenRouter model ID; production startup rejects free models and placeholders. Render generates `JWT_SECRET`.
+3. Enter the requested `MONGO_URI`, `GEMINI_API_KEY`, and `OPENROUTER_API_KEY` in Render's private setup prompt. This portfolio Blueprint explicitly enables `SUPPORTIQ_DEMO_MODE` and uses `openrouter/free`; free models can be rate-limited or unavailable. For a paid production model, set `SUPPORTIQ_DEMO_MODE=false` and choose your paid `OPENROUTER_MODEL`. Render generates `JWT_SECRET`.
 4. In MongoDB Atlas, allow the outbound IP ranges shown in the Render service's **Connect → Outbound** panel, and use a dedicated database user. Avoid opening Atlas access to every IP.
 5. Wait for `/api/health` to pass, then ingest the policy documents from your computer with the production MongoDB URI and Gemini key configured locally in `server/.env`:
 

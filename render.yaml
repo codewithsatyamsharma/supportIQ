@@ -11,6 +11,10 @@ services:
         value: production
       - key: TRUST_PROXY_HOPS
         value: "1"
+      - key: SUPPORTIQ_DEMO_MODE
+        value: "true"
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
       - key: JWT_SECRET
         generateValue: true
       - key: MONGO_URI
@@ -18,8 +22,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENROUTER_API_KEY
-        sync: false
-      - key: OPENROUTER_MODEL
         sync: false
       - key: CLIENT_URL
         fromService:

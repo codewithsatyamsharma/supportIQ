@@ -13,6 +13,7 @@ const envSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   OPENROUTER_API_KEY: z.string().optional(),
   OPENROUTER_MODEL: z.string().default("openrouter/free"),
+  SUPPORTIQ_DEMO_MODE: z.enum(["true", "false"]).default("false"),
   CLIENT_URL: z.string().url(),
   TRUST_PROXY_HOPS: z.coerce.number().int().nonnegative().default(0),
 }).superRefine((config, ctx) => {
@@ -23,8 +24,11 @@ const envSchema = z.object({
       ctx.addIssue({ code: "custom", path: [key], message: "Set a valid provider key in production" });
     }
   }
-  if (config.OPENROUTER_MODEL === "openrouter/free" || config.OPENROUTER_MODEL.endsWith(":free") || config.OPENROUTER_MODEL === "provider/model-name") {
-    ctx.addIssue({ code: "custom", path: ["OPENROUTER_MODEL"], message: "Choose a non-free model for production" });
+  if (
+    (config.OPENROUTER_MODEL === "openrouter/free" || config.OPENROUTER_MODEL.endsWith(":free") || config.OPENROUTER_MODEL === "provider/model-name") &&
+    config.SUPPORTIQ_DEMO_MODE !== "true"
+  ) {
+    ctx.addIssue({ code: "custom", path: ["OPENROUTER_MODEL"], message: "Choose a paid model for production or explicitly enable SUPPORTIQ_DEMO_MODE" });
   }
   const clientUrl = new URL(config.CLIENT_URL);
   if (/localhost|127\.0\.0\.1/.test(clientUrl.hostname) || clientUrl.origin !== config.CLIENT_URL) {
