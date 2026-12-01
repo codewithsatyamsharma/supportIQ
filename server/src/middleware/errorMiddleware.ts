@@ -7,9 +7,11 @@ export const notFound = (
   res: Response,
   next: NextFunction
 ) => {
-  const error = new Error(`Route not found: ${req.method} ${req.originalUrl}`);
+  const error = Object.assign(
+    new Error(`Route not found: ${req.method} ${req.originalUrl}`),
+    { statusCode: 404 },
+  );
 
-  res.status(404);
   next(error);
 };
 

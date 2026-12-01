@@ -2,6 +2,26 @@
 
 AI-assisted e-commerce support with cookie authentication, per-user conversations and tickets, policy retrieval, and server-validated support tools.
 
+## Deploy a demo on Render
+
+The included `render.yaml` deploys the API and React app as one service, so cookie authentication and `/api` requests stay on one origin.
+
+1. Push this repository to GitHub and connect the repo to Render.
+2. In Render, create a **Blueprint** from `codewithsatyamsharma/supportIQ` on the `main` branch.
+3. Enter the requested `MONGO_URI`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, and `OPENROUTER_MODEL` in Render's private setup prompt. Use a paid OpenRouter model ID; production startup rejects free models and placeholders. Render generates `JWT_SECRET`.
+4. In MongoDB Atlas, allow the outbound IP ranges shown in the Render service's **Connect → Outbound** panel, and use a dedicated database user. Avoid opening Atlas access to every IP.
+5. Wait for `/api/health` to pass, then ingest the policy documents from your computer with the production MongoDB URI and Gemini key configured locally in `server/.env`:
+
+   ```sh
+   cd server
+   npm ci
+   NODE_ENV=development npm run ingest:knowledge
+   ```
+
+6. Open the Render service URL, register, and try policy and order questions. Order lookups return data only after order/customer records are synced into SupportIQ.
+
+The Blueprint uses Render's free service plan for a portfolio demo. Free web services can sleep after 15 minutes idle and take about a minute to wake; choose a paid plan for an always-on production service. [Render's free-plan limitations](https://render.com/docs/free)
+
 ## Production deployment with Docker Compose
 
 ### Requirements

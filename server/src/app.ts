@@ -1,4 +1,6 @@
 import express from "express";
+import fs from "node:fs";
+import path from "node:path";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
@@ -24,6 +26,17 @@ app.use("/api/auth", authRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/orders", orderRoutes);
+
+// In a single-service deployment (e.g. Render), serve the built SPA on the
+// same origin as the API so cookie authentication does not depend on CORS.
+const clientBuildPath = path.resolve(process.cwd(), "../client/dist");
+if (env.NODE_ENV === "production" && fs.existsSync(path.join(clientBuildPath, "index.html"))) {
+  app.use(express.static(clientBuildPath, { index: false }));
+  app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => {
+    res.sendFile(path.join(clientBuildPath, "index.html"));
+  });
+}
+
 app.use(notFound);
 app.use(errorHandler);
 export default app;

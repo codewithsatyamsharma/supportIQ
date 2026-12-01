@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-knowledge.cjs",
     "start": "node dist/server.js",
     "ingest:knowledge": "tsx src/scripts/ingest-knowledge.ts",
     "test": "vitest run"

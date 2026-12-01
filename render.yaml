@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: supportiq-app
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix server && npm run build --prefix server && npm ci --prefix client && npm run build --prefix client
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
+      - key: CLIENT_URL
+        fromService:
+          type: web
+          name: supportiq-app
+          envVarKey: RENDER_EXTERNAL_URL
