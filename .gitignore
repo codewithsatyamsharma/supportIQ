@@ -1,0 +1,9 @@
+# Credentials and local overrides; keep the example templates tracked.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Generated dependencies and build output.
+**/node_modules/
+**/dist/
+.DS_Store
